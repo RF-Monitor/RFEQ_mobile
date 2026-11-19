@@ -19,25 +19,26 @@ class StationManager {
         let pga_list = data.data;
         let shakealert = data.shake_alert;
         let flash = this.Flasher.update();
+        const timestamp_now = data.time;
 
         /*----------檢查每個測站----------*/
-        for (let data of pga_list){
+        for (let sta of pga_list){
             // 判斷是否離線
-            if (timestampNow(0) - data.timestamp >= 5000) {
-                data.pga = 0;
-                data.shindo = "0";
-                data.isOnline = false;
+            if (timestamp_now - sta.timestamp >= 5000) {
+                sta.pga = 0;
+                sta.shindo = "0";
+                sta.isOnline = false;
             }else{
-                data.isOnline = true;
+                sta.isOnline = true;
             } 
 
             // 判斷是否是新測站
-            if (this.stations.has(data.id)){
-                this.stations.get(data.id).update(data, flash, shakealert);
+            if (this.stations.has(sta.id)){
+                this.stations.get(sta.id).update(sta, flash, shakealert);
             } else {
-                this.stations.set(data.id, new Station(data, shakealert, this.map));
+                this.stations.set(sta.id, new Station(sta, shakealert, this.map));
             }
-            seen.add(data.id);
+            seen.add(sta.id);
         }
 
         // Remove missing stations
