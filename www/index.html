@@ -724,7 +724,80 @@
             outline-offset: 3px;
         }
 
+        .rfeq_about {
+            --about-text: #1f2937;
+            --about-muted: #667085;
+            --about-divider: #dfe3e8;
+            --about-highlight: #e9eef6;
+            color: var(--about-text);
+        }
+
+        .rfeq_about_header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0 12px;
+        }
+
+        .rfeq_about_version {
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: var(--about-highlight);
+            color: var(--about-muted);
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .rfeq_about_links.status-box {
+            display: block;
+            min-height: 0;
+            padding: 0;
+            overflow: hidden;
+        }
+
+        .rfeq_about_links a {
+            box-sizing: border-box;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            min-height: 48px;
+            padding: 10px 18px;
+            color: var(--about-text);
+            text-decoration: none;
+        }
+
+        .rfeq_about_links a + a {
+            border-top: 1px solid var(--about-divider);
+        }
+
+        .rfeq_about_links a span[aria-hidden="true"] {
+            color: var(--about-muted);
+        }
+
+        .rfeq_about_links a:active,
+        .rfeq_about_links a:focus-visible {
+            background: var(--about-highlight);
+        }
+
+        .rfeq_about_links a:focus-visible {
+            outline: 2px solid var(--about-muted);
+            outline-offset: -3px;
+        }
+
+        @media (hover: hover) {
+            .rfeq_about_links a:hover {
+                background: var(--about-highlight);
+            }
+        }
+
         @media (prefers-color-scheme: dark) {
+            .rfeq_about {
+                --about-text: #f3f4f6;
+                --about-muted: #b8bec9;
+                --about-divider: #484848;
+                --about-highlight: #3a414e;
+            }
             .map {
                 background: #252525;
             }
@@ -1146,10 +1219,6 @@
                     <input id="eew_tw" name="eew_tw" type="checkbox"><p>台灣地震速報(CWA)</p>
                 </label>
 
-                <label for="eew_test" class="checkbox_label">
-                    <input id="eew_test" name="eew_test" type="checkbox"><p>地震速報演習(CWA)</p>
-                </label>
-                
                 <label for="RFPLUS" class="checkbox_label">
                     <input id="RFPLUS" name="RFPLUS" type="checkbox"><p>台灣參與式地震速報(RFEQ RFPLUS)</p>
                 </label>
@@ -1165,8 +1234,33 @@
                 <label for="report" class="checkbox_label">
                     <input id="report" name="report" type="checkbox"><p>地震報告(CWA)</p>
                 </label>
+
+                <label for="eew_test" class="checkbox_label">
+                    <input id="eew_test" name="eew_test" type="checkbox"><p>地震速報演習(CWA)</p>
+                </label>
+                <p>地震速報演習會於演習前透過官方discord通知</p>
             </div>
             <hr/>
+            <section class="rfeq_about" aria-labelledby="rfeq_about_title">
+                <header class="rfeq_about_header">
+                    <h2 id="rfeq_about_title">關於 RFEQ</h2>
+                    <span class="rfeq_about_version">版本 1.0.0-beta.19</span>
+                </header>
+                <div class="rfeq_about_links status-box">
+                    <a href="https://rptes.com/RFEQservice" target="_blank" rel="noopener">
+                        <span>官方網站</span>
+                        <span aria-hidden="true">↗</span>
+                    </a>
+                    <a href="https://discord.gg/JWKe5Y6Erw" target="_blank" rel="noopener">
+                        <span>官方 Discord</span>
+                        <span aria-hidden="true">↗</span>
+                    </a>
+                    <a href="https://github.com/RF-Monitor" target="_blank" rel="noopener">
+                        <span>官方 GitHub</span>
+                        <span aria-hidden="true">↗</span>
+                    </a>
+                </div>
+            </section>
         </div>
         <div class="navbar">
             <div class="navitem" data-target="page1"><h4 style="text-align: center;">地震</h4></div>
