@@ -244,6 +244,17 @@ function settingsInit(){
 		ui.logout();
 		alert("登出成功");
 	})
+
+	// 三個官方連結
+	const links = document.querySelectorAll("#officialWebsite, #officialDiscord, #officialGitHub");
+
+    links.forEach((link) => {
+        link.addEventListener("click", (event) => {
+            event.preventDefault();
+            cordova.InAppBrowser.open(link.href, "_system");
+        });
+    });
+
 }
 
 async function onDeviceReady(){
