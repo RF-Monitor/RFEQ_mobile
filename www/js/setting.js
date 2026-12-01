@@ -36,7 +36,7 @@ function setSetting(key, value) {
     const obj = loadAll();
 
     if (obj[key] === value) return;
-
+    console.log(key, value);
     obj[key] = value;
     localStorage.setItem("settings", JSON.stringify(obj));
 

@@ -188,6 +188,7 @@ async function mapInit(mapid){
 function settingsInit(){
 	/*----------設定頁面----------*/
 	document.getElementById("eew_tw").checked = setting.get("eew_tw");
+	document.getElementById("eew_test").checked = setting.get("eew_test");
 	document.getElementById("RFPLUS").checked = setting.get("RFPLUS");
 	document.getElementById("eew_jp").checked = setting.get("eew_jp");
 	document.getElementById("report").checked = setting.get("report");
@@ -196,7 +197,9 @@ function settingsInit(){
 	document.getElementById("eew_tw").addEventListener("change",(e) => {
     	setting.set("eew_tw", e.target.checked);
 	})
-
+	document.getElementById("eew_test").addEventListener("change",(e) => {
+    	setting.set("eew_test", e.target.checked);
+	})
 	document.getElementById("RFPLUS").addEventListener("change",(e) => {
     	setting.set("RFPLUS", e.target.checked);
 	})
@@ -281,7 +284,11 @@ async function onDeviceReady(){
 		}else{
 			firebase.unsubscribeTopic("eew_tw");
 		}
-		
+		if(setting.get("eew_test")){
+			firebase.subscribeTopic("eew_tw_test")
+		}else{
+			firebase.unsubscribeTopic("eew_tw_test");
+		}
 		if(setting.get("eew_jp")){
 			firebase.subscribeTopic("eew_jp")
 		}else{
@@ -302,6 +309,11 @@ async function onDeviceReady(){
 		setting.subscribe("eew_tw", (c) => {
 			if(c) firebase.subscribeTopic("eew_tw");
 			else firebase.unsubscribeTopic("eew_tw");
+		})
+		
+		setting.subscribe("eew_test", (c) => {
+			if(c) firebase.subscribeTopic("eew_tw_test");
+			else firebase.unsubscribeTopic("eew_tw_test");
 		})
 		
 		setting.subscribe("eew_jp", (c) => {
