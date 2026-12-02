@@ -278,12 +278,15 @@ async function onDeviceReady(){
 	syncNTP().catch(err => {
 		console.error("NTP同步失敗:", err);
 	})
-	settingsInit();
+	
 	if(!setting.get("agreePolicy")){
-		ui.showPolicy(() => {
-			setting.set("agreePolicy", true);
-		})
+		const preferences = await ui.showPolicy();
+		for(const [key, checked] of Object.entries(preferences)){
+			setting.set(key, checked);
+		}
+		setting.set("agreePolicy", true);
 	}
+	settingsInit();
 	
 
 	/*----------firebase----------*/

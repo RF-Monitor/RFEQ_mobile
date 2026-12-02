@@ -39,13 +39,45 @@ export function initSwitchPage(){
 export function onSwitchPage(page, f){
     onSwitchPageFunc[page] = f;
 }
-export function showPolicy(callback){
-    document.getElementById("rules").style.display = "flex";
-    document.getElementById("rules_agree_btn").addEventListener("click", () => {
-        document.getElementById("rules").style.display = "none";
-        if (callback) callback();
-    })
+export function showPolicy(){
+    const rules = document.getElementById("rules");
+    const termsPage = document.getElementById("rules_terms_page");
+    const notificationsPage = document.getElementById("rules_notifications_page");
+    const notificationsTitle = document.getElementById("rules_notifications_title");
+    const choices = notificationsPage.querySelectorAll("[data-notification]");
+    const agreeButton = document.getElementById("rules_agree_btn");
+    const finishButton = document.getElementById("rules_finish_btn");
+
+    rules.dataset.step = "terms";
+    rules.setAttribute("aria-labelledby", "rules_terms_title");
+    termsPage.inert = false;
+    notificationsPage.inert = true;
+    rules.style.display = "flex";
+
+    for(const choice of choices){
+        choice.checked = Boolean(setting.get(choice.dataset.notification));
+    }
+
+    return new Promise((resolve) => {
+        agreeButton.addEventListener("click", () => {
+            rules.dataset.step = "notifications";
+            rules.setAttribute("aria-labelledby", notificationsTitle.id);
+            notificationsPage.inert = false;
+            notificationsTitle.focus({ preventScroll: true });
+            termsPage.inert = true;
+        }, { once: true });
+
+        finishButton.addEventListener("click", () => {
+            const preferences = {};
+            for(const choice of choices){
+                preferences[choice.dataset.notification] = choice.checked;
+            }
+            rules.style.display = "none";
+            resolve(preferences);
+        }, { once: true });
+    });
 }
+
 export function showReport(){
     document.getElementById("reportPage").style.display = "block";
 }

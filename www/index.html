@@ -631,8 +631,31 @@
             color: #1f2937;
         }
 
-        .rules_page {
+        .rules_viewport {
             width: min(760px, 100%);
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .rules_track {
+            display: flex;
+            height: 100%;
+            transition: transform 300ms ease-in-out;
+        }
+
+        #rules[data-step="notifications"] .rules_track {
+            transform: translateX(-100%);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .rules_track {
+                transition: none;
+            }
+        }
+
+        .rules_page {
+            flex: 0 0 100%;
+            min-width: 0;
             height: 100%;
             display: flex;
             flex-direction: column;
@@ -713,6 +736,48 @@
             font-size: 16px;
             font-weight: 700;
             cursor: pointer;
+        }
+
+        .rules_notification_options {
+            display: grid;
+            align-content: start;
+            gap: 10px;
+        }
+
+        .rules_notification_option {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 12px 14px;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 15px;
+            line-height: 1.5;
+            cursor: pointer;
+        }
+
+        .rules_notification_option input {
+            flex: none;
+            width: 18px;
+            height: 18px;
+            margin: 0;
+            accent-color: #315fe9;
+        }
+        .rules_notification_text {
+            display: grid;
+            gap: 3px;
+            min-width: 0;
+        }
+
+        .rules_notification_text strong {
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .rules_notification_text > span {
+            color: #667085;
+            font-size: 13px;
+            line-height: 1.5;
         }
 
         .rules_agree_btn:active {
@@ -899,39 +964,105 @@
                 background-color: #202020;
             }
             .rules_header,
-            .rules_actions {
+            .rules_actions,
+            .rules_notification_option {
                 border-color: #3d3d3d;
             }
             .rules_header p {
                 color: #b8bec9;
             }
+            .rules_notification_text > span {
+                color: #b8bec9;
+            }
         }
     </style>
     <body style="font-family: 微軟正黑體;color: black;">
-        <div id="rules">
-            <div class="rules_page">
-                <header class="rules_header">
-                    <h1>RFEQ 使用規約</h1>
-                    <p>使用本服務前，請閱讀並確認以下重要事項。</p>
-                </header>
+        <div id="rules" role="dialog" aria-modal="true" aria-labelledby="rules_terms_title" data-step="terms">
+            <div class="rules_viewport">
+                <div class="rules_track">
+                    <section id="rules_terms_page" class="rules_page" aria-labelledby="rules_terms_title">
+                        <header class="rules_header">
+                            <h1 id="rules_terms_title">RFEQ 使用規約</h1>
+                            <p>使用本服務前，請閱讀並確認以下重要事項。</p>
+                        </header>
 
-                <main class="rules_content">
-                    <div>
-                        <p>1. RFEQ 提供中央氣象署地震資訊及 RFPLUS 參與式地震預警資訊，但並非政府官方警報系統。</p>
-                        <p>2. 地震資訊可能因測站、網路、裝置或系統狀態而發生延遲、誤報、漏報或服務中斷，請以中央氣象署及政府機關發布的正式資訊為準。</p>
-                        <p>3. 請勿將中央氣象署地震速報或 RFPLUS 參與式地震預警進行未經授權的二次轉發。</p>
-                        <p>4. 若要公開直播本軟體畫面，請關閉 RFPLUS 參與式地震預警功能。</p>
-                        <p>5. 請勿利用本軟體提供的資訊從事違反中華民國法律或事發所在地法律的活動。</p>
-                        <p>6. 使用者應自行確認網路、通知權限及裝置狀態正常，不應將本服務作為唯一的防災資訊來源。</p>
-                        <p>7. RFEQ 得因系統維護、服務調整、安全因素或不可抗力，暫停、變更或終止部分功能。</p>
-                        <p>8. 本規約如有未盡事宜，依「RFEQ服務條款」、隱私權政策及中華民國相關法令辦理。</p>
-                    </div>
-                    <p>按下同意，即表示您已閱讀並同意<a id="policy_link">「RFEQ服務條款」</a>、<a id="privacy_policy_link">「隱私權政策」</a>以及以上規約。</p>
-                </main>
+                        <main class="rules_content">
+                            <div>
+                                <p>1. RFEQ 提供中央氣象署地震資訊及 RFPLUS 參與式地震預警資訊，但並非政府官方警報系統。</p>
+                                <p>2. 地震資訊可能因測站、網路、裝置或系統狀態而發生延遲、誤報、漏報或服務中斷，請以中央氣象署及政府機關發布的正式資訊為準。</p>
+                                <p>3. 請勿將中央氣象署地震速報或 RFPLUS 參與式地震預警進行未經授權的二次轉發。</p>
+                                <p>4. 若要公開直播本軟體畫面，請關閉 RFPLUS 參與式地震預警功能。</p>
+                                <p>5. 請勿利用本軟體提供的資訊從事違反中華民國法律或事發所在地法律的活動。</p>
+                                <p>6. 使用者應自行確認網路、通知權限及裝置狀態正常，不應將本服務作為唯一的防災資訊來源。</p>
+                                <p>7. RFEQ 得因系統維護、服務調整、安全因素或不可抗力，暫停、變更或終止部分功能。</p>
+                                <p>8. 本規約如有未盡事宜，依「RFEQ服務條款」、隱私權政策及中華民國相關法令辦理。</p>
+                            </div>
+                            <p>按下同意，即表示您已閱讀並同意<a id="policy_link">「RFEQ服務條款」</a>、<a id="privacy_policy_link">「隱私權政策」</a>以及以上規約。</p>
+                        </main>
 
-                <footer class="rules_actions">
-                    <button id="rules_agree_btn" class="rules_agree_btn" type="button">我同意以上規約並開始使用</button>
-                </footer>
+                        <footer class="rules_actions">
+                            <button id="rules_agree_btn" class="rules_agree_btn" type="button">同意並繼續</button>
+                        </footer>
+                    </section>
+                    <section id="rules_notifications_page" class="rules_page" aria-labelledby="rules_notifications_title" inert>
+                        <header class="rules_header">
+                            <h1 id="rules_notifications_title" tabindex="-1">想要接收甚麼通知？</h1>
+                            <p>可複選，也可以稍後在「通知設定」變更。</p>
+                        </header>
+
+                        <div class="rules_content rules_notification_options">
+                            <label class="rules_notification_option">
+                                <input type="checkbox" data-notification="eew_tw">
+                                <span class="rules_notification_text">
+                                    <strong>台灣地震速報（CWA）</strong>
+                                    <span>接收中央氣象署發布的地震速報。</span>
+                                </span>
+                            </label>
+                            <label class="rules_notification_option">
+                                <input type="checkbox" data-notification="RFPLUS">
+                                <span class="rules_notification_text">
+                                    <strong>台灣參與式地震速報（RFPLUS）(實驗性功能)</strong>
+                                    <span>RFEQ 根據社群測站資料發布地震速報時提醒你。</span>
+                                    <span>(需要登入有RFEQ RFPLUS資格的帳號才收得到)</span>
+                                </span>
+                            </label>
+                            <label class="rules_notification_option">
+                                <input type="checkbox" data-notification="eew_jp">
+                                <span class="rules_notification_text">
+                                    <strong>日本地震速報（NIED）</strong>
+                                    <span>接收來自日本防災科學技術研究所的地震速報資訊。</span>
+                                </span>
+                            </label>
+                            <label class="rules_notification_option">
+                                <input type="checkbox" data-notification="pga">
+                                <span class="rules_notification_text">
+                                    <strong>測站搖晃檢知（RFEQ）</strong>
+                                    <span>RFEQ 測站偵測到搖晃並觸發通知時提醒你。</span>
+                                    <span>(較小的地震也會通知)</span>
+                                </span>
+                            </label>
+                            <label class="rules_notification_option">
+                                <input type="checkbox" data-notification="report">
+                                <span class="rules_notification_text">
+                                    <strong>地震報告（CWA）</strong>
+                                    <span>接收中央氣象署發布的地震報告。</span>
+                                </span>
+                            </label>
+                            <label class="rules_notification_option">
+                                <input type="checkbox" data-notification="eew_test">
+                                <span class="rules_notification_text">
+                                    <strong>地震速報演習（CWA）</strong>
+                                    <span>接收地震速報演習的測試通知。</span>
+                                    <span>(演習前會在官方discord公告)</span>
+                                </span>
+                            </label>
+                        </div>
+
+                        <footer class="rules_actions">
+                            <button id="rules_finish_btn" class="rules_agree_btn" type="button">開始使用</button>
+                        </footer>
+                    </section>
+                </div>
             </div>
         </div>
         <div id="page1" class="app">
