@@ -236,7 +236,7 @@ function settingsInit(){
 		document.getElementById("login_btn").innerText = "登入";
 	})
 	document.getElementById("register_btn").addEventListener("click",async () => {
-		cordova.InAppBrowser.open("https://rptes.com/RFEQservice/register.html", "_blank", "location=yes");
+		cordova.InAppBrowser.open("https://rptes.com/RFEQservice/register.html", "_system", "location=yes");
 	})
 	document.getElementById("logout_btn").addEventListener("click",async () => {
 		setting.set("loginUser", "");
@@ -278,7 +278,7 @@ async function onDeviceReady(){
 	syncNTP().catch(err => {
 		console.error("NTP同步失敗:", err);
 	})
-	
+
 	if(!setting.get("agreePolicy")){
 		const preferences = await ui.showPolicy();
 		for(const [key, checked] of Object.entries(preferences)){
