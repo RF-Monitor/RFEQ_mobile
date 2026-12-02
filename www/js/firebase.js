@@ -39,7 +39,7 @@ function setupAndroidNotificationChannels() {
     ];
 
     channels.forEach(channel => {
-        FirebasePlugin.createChannel(
+        FirebasexMessaging.createChannel(
             channel,
             () => console.log(`Channel created: ${channel.id}`),
             error => console.error(`Channel error (${channel.id}):`, error)
@@ -99,7 +99,7 @@ export function init(server, verifyKeyGetter){
     void reportCurrentToken();
 
     // Firebase 更新 token 時回報
-    FirebasePlugin.onTokenRefresh(function(token){
+    FirebasexMessaging.onTokenRefresh(function(token){
         void reportTokenToServer(tokenServer, token, getVerifyKey());
     }, function(error){
         console.error("Token refresh error:", error);
@@ -114,7 +114,7 @@ export function init(server, verifyKeyGetter){
         void reportCurrentToken();
     }, false);
 
-    FirebasePlugin.onMessageReceived(function(message){
+    FirebasexMessaging.onMessageReceived(function(message){
         console.log("Message received:", message);
 
         if(message.tap){
@@ -127,7 +127,7 @@ export function init(server, verifyKeyGetter){
 }
 
 function subscribeTopic(topic){
-    FirebasePlugin.subscribe(topic,
+    FirebasexMessaging.subscribe(topic,
 		function () {
 			console.log("Subscribed");
 		},
@@ -138,7 +138,7 @@ function subscribeTopic(topic){
 }
 
 function unsubscribeTopic(topic){
-    FirebasePlugin.unsubscribe(topic,
+    FirebasexMessaging.unsubscribe(topic,
 		function () {
 			console.log("Unsubscribed");
 		},
@@ -164,7 +164,7 @@ async function reportCurrentToken(){
 
     try{
         const token = await new Promise((resolve, reject) => {
-            FirebasePlugin.getToken(resolve, reject);
+            FirebasexMessaging.getToken(resolve, reject);
         });
 
         return await reportTokenToServer(tokenServer, token, getVerifyKey());
