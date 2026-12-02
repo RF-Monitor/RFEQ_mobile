@@ -19,5 +19,7 @@
         </edit-config>
         <preference name="GradlePluginGoogleServicesEnabled" value="true" />
         <icon src="icon.png" />
+        <resource-file src="res/build-extras.gradle" target="app/build-extras.gradle" />
+        <resource-file src="res/proguard-rules.pro" target="app/proguard-rules.pro" />
     </platform>
 </widget>
