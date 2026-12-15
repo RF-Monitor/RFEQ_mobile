@@ -15,10 +15,10 @@ class EEWTWManager {
     }
 
     handleAlert(userlat, userlon, alert) {
-        this.updateEmptyMessage();
         if (!this.instances.has(alert.id)) {
             this.instances.set(alert.id, new EEWTW(alert, new EEWTWMapRenderer(this.map,this.locations,this.town_ID_list,this.town_line,this.leaflet), new EEWTWUI));
             alert = this.instances.get(alert.id).handleNew(userlat, userlon, alert);
+            this.updateEmptyMessage();
             this.onNewAlert?.(alert);
         }else{
             alert = this.instances.get(alert.id).handleUpdate(userlat, userlon, alert);
@@ -341,106 +341,43 @@ class EEWTWUI {
         this.dom = null; // 存放對應這筆 eew 的 DOM 節點
     }
     init(alert) {
-        // UI
         const container = document.getElementById("eew");
-
         const div = document.createElement("div");
         div.id = `eew-${alert.id}`;
-        let reportNumText = `第${alert.report_num}報`;
-        if(alert.type == "eew-test"){
-            reportNumText = "測試"
-        }
-        div.innerHTML = `
-                            <div class="eew_tile">
-                                <!--
-                                <div class="local_expect">
-                                    <div class="local_expect_shindo">
-                                        <p style="margin-left: 10px;">預計震度:</p>
-                                        <div style="width: 50%;">
-                                            <h1 style="text-align: center;">5強</h1>
-                                        </div>
-                                    </div>
-                                    <div class="local_expect_time">
-                                        <p style="margin-left: 10px;">剩餘秒數:</p>
-                                        <div style="width: 50%;">
-                                            <h1 style="text-align: center;">3</h1>
-                                        </div>
-                                    </div>
-                                </div>
-                                -->
-                                <div class="eew_title">
-                                    <h3 style="margin-bottom: 0;">緊急地震速報(台灣CWA)${reportNumText}</h3>
-                                </div>
-                                <div class="eew_content">
-                                    <div class="eew_maxShindo">
-                                        <h4 align="center" style="margin: 0;">最大震度</h4>
-                                        <img src="img/shindo/${alert.max_shindo}.png" style="width:100%;">
-                                    </div>
-                                    <div class="eew_details">
-                                        <h1 style="margin-bottom: 0;">${alert.center.cname}</h1>
-                                        <p>${formatTimestamp(alert.time)}</p>
-                                        <div style="display: flex;flex-wrap: nowrap;">
-                                            <div style="width: 50%;">
-                                                <h1 align="left" style="margin-top: 10px;">M${alert.scale.toFixed(1)}</h1>
-                                            </div>
-                                            <div style="width: 50%;">
-                                                <h1 align="right" style="margin-top: 10px;">${alert.center.depth}KM</h1>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-					
-        `;
-
-        container.appendChild(div);
         this.dom = div;
+        this.update(alert);
+        container.appendChild(div);
     }
     update(alert) {
-        if (!this.dom) this.init(alert);
+        if (!this.dom) return this.init(alert);
 
+        const reportNumText = alert.type === "eew-test" ? "測試" : `第${alert.report_num}報`;
         this.dom.innerHTML = `
-            
-						<div class="eew_tile">
-                            <!--<div class="local_expect">
-                                    <div class="local_expect_shindo">
-                                        <p style="margin-left: 10px;">預計震度:</p>
-                                        <div style="width: 50%;">
-                                            <h1 style="text-align: center;">5強</h1>
-                                        </div>
-                                    </div>
-                                    <div class="local_expect_time">
-                                        <p style="margin-left: 10px;">剩餘秒數:</p>
-                                        <div style="width: 50%;">
-                                            <h1 style="text-align: center;">3</h1>
-                                        </div>
-                                    </div>
-                                </div>-->
-                            
-                                <div class="eew_title">
-                                    <h3 style="margin-bottom: 0;">緊急地震速報(台灣CWA)</h3>
-                                </div>
-                                <div class="eew_content">
-                                    <div class="eew_maxShindo">
-                                        <h3 align="center" style="margin: 0;">最大震度</h3>
-                                        <img src="img/shindo/${alert.max_shindo}.png" style="width:100%;">
-                                    </div>
-                                    <div class="eew_details">
-                                        <h1 style="margin-bottom: 0;">${alert.center.cname} 地震</h1>
-                                        <p>${formatTimestamp(alert.time)}</p>
-                                        <div style="display: flex;flex-wrap: nowrap;">
-                                            <div style="width: 50%;">
-                                                <h1 align="left" style="margin-top: 10px;">M${alert.scale.toFixed(1)}</h1>
-                                            </div>
-                                            <div style="width: 50%;">
-                                                <h1 align="right" style="margin-top: 10px;">${alert.center.depth}KM</h1>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-					
+            <div class="eew_tile eew_alert_card">
+                <div class="eew_title">
+                    <h3>緊急地震速報</h3>
+                    <span class="eew_source">台灣 CWA</span>
+                    <span class="eew_report_num">${reportNumText}</span>
+                </div>
+                <div class="eew_content">
+                    <div class="eew_maxShindo">
+                        <span>最大震度</span>
+                        <img src="img/shindo/${alert.max_shindo}.png" alt="${alert.max_shindo}">
+                    </div>
+                    <div class="eew_details">
+                        <h4 class="eew_epicenter" tabindex="0"></h4>
+                        <time class="eew_timestamp">${formatTimestamp(alert.time)}</time>
+                        <div class="eew_metrics">
+                            <span>M${alert.scale.toFixed(1)}</span>
+                            <span>${alert.center.depth} km</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
         `;
+        const epicenter = this.dom.querySelector(".eew_epicenter");
+        epicenter.textContent = alert.center.cname;
+        epicenter.title = alert.center.cname;
     }
     end(){
         if (!this.dom) return;
