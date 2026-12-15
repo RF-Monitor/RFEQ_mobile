@@ -363,14 +363,14 @@ class MyRFsensor{
 
                     try{
                         const filename = `${sensorID}_${timestamp}_waveform.png`;
-                        const url = `https://${server_url}/RFEQdatabaseDownload/waveformImage?station=${encodeURIComponent(this.sensor.data.id)}&start=${encodeURIComponent(record.start_time)}&end=${encodeURIComponent(record.end_time)}`;
+                        const url = `https://${server_url}/RFEQdatabaseDownload/waveformImage?station=${encodeURIComponent(this.sensor.data.id)}&start=${encodeURIComponent(record.start_time - 10000)}&end=${encodeURIComponent(record.end_time)}`;
                         const token = setting.get("loginKey");
 
                         if(window.cordova){
                             const savedPath = myRFsensorHandler.downloadToPublicFolder(url, filename, token);
                             alert(`波型圖已下載至 「下載」資料夾，檔名: ${filename}`);
                         }else{
-                            const blob = await myRFsensorHandler.downloadRFsensorWaveformImage(server_url, this.sensor.data.id, record.start_time, record.end_time);
+                            const blob = await myRFsensorHandler.downloadRFsensorWaveformImage(server_url, this.sensor.data.id, record.start_time - 10000, record.end_time);
                             const objectURL = URL.createObjectURL(blob);
                             const link = document.createElement("a");
 
